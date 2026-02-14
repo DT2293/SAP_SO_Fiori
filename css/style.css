@@ -1,0 +1,7 @@
+.customLabel {
+  color: black;          /* đảm bảo chữ hiển thị rõ */
+}
+.myHBoxStyle {
+  border-top: 1px solid #ddd;
+  padding-top: 1rem;
+}

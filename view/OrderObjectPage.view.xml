@@ -1,0 +1,119 @@
+<mvc:View controllerName="test.controller.OrderObjectPage"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.uxap"
+  xmlns:m="sap.m">
+  <ObjectPageLayout id="OrderObjectPage">
+    <headerTitle>
+      <ObjectPageHeader objectTitle="Order #{OrderID}" objectSubtitle="{Customer/CompanyName}" objectImageURI="sap-icon://sales-order">
+        <actions>
+          <m:Button icon="sap-icon://nav-back" press=".onNavtoSaleOrderList"/>
+        </actions>
+      </ObjectPageHeader>
+    </headerTitle>
+    <sections>
+      <ObjectPageSection title="Order Information">
+        <ObjectPageSubSection>
+          <blocks>
+            <m:ObjectAttribute title="Customer" text="{Customer/CompanyName}"/>
+            <m:ObjectAttribute title="Employee" text="{Employee/FirstName} {Employee/LastName}"/>
+            <m:ObjectAttribute title="Order Date" text="{path:'OrderDate', type:'sap.ui.model.type.Date', formatOptions:{pattern:'yyyy.MM.dd'}}"/>
+            <m:ObjectStatus title="Delivery Status" text="{path:'ShippedDate', formatter:'.formatter.deliveryStatus'}" state="{path:'ShippedDate', formatter:'.formatter.deliveryState'}"/>
+            <m:ObjectAttribute title="Shipped Date" text="{path:'ShippedDate', type:'sap.ui.model.type.Date', formatOptions:{pattern:'yyyy.MM.dd'}}"/>
+            <m:ObjectNumber number="Total Amount : {viewModel>/totalAmount}" unit="USD" emphasized="true"/>
+          </blocks>
+        </ObjectPageSubSection>
+      </ObjectPageSection>
+      <ObjectPageSection title="Employee">
+        <ObjectPageSubSection>
+          <blocks>
+            <m:ObjectAttribute title="First Name" text="{Employee/FirstName}"/>
+            <m:ObjectAttribute title="Last Name" text="{Employee/LastName}"/>
+            <m:ObjectAttribute title="Title" text="{Employee/Title}"/>
+            <m:ObjectAttribute title="Birth Date" text="{path:'Employee/BirthDate', type:'sap.ui.model.type.Date', formatOptions:{pattern:'yyyy.MM.dd'}}"/>
+            <m:ObjectAttribute title="Hire Date" text="{path:'Employee/HireDate', type:'sap.ui.model.type.Date', formatOptions:{pattern:'yyyy.MM.dd'}}"/>
+            <m:VBox>
+              <m:Label text="Photo"/>
+              <m:Image src="{path:'Employee/Photo', formatter:'.formatter.formatEmployeePhoto'}" width="120px" height="120px" densityAware="false" alt="Employee Photo"/>
+            </m:VBox>
+          </blocks>
+        </ObjectPageSubSection>
+      </ObjectPageSection>
+
+      <ObjectPageSection title="Customer">
+        <ObjectPageSubSection>
+          <blocks>
+            <m:ObjectAttribute title="Customer ID" text="{Customer/CustomerID}"/>
+            <m:ObjectAttribute title="Company Name" text="{Customer/CompanyName}"/>
+            <m:ObjectAttribute title="Contact Name" text="{Customer/ContactName}"/>
+            <m:ObjectAttribute title="Contact Title" text="{Customer/ContactTitle}"/>
+            <m:ObjectAttribute title="Address" text="{Customer/Address}"/>
+            <m:ObjectAttribute title="City" text="{Customer/City}"/>
+            <m:ObjectAttribute title="Region" text="{Customer/Region}"/>
+            <m:ObjectAttribute title="Postal Code" text="{Customer/PostalCode}"/>
+            <m:ObjectAttribute title="Country" text="{Customer/Country}"/>
+            <m:ObjectAttribute title="Phone" text="{Customer/Phone}"/>
+            <m:ObjectAttribute title="Fax" text="{Customer/Fax}"/>
+          </blocks>
+        </ObjectPageSubSection>
+      </ObjectPageSection>
+
+      <ObjectPageSection title="Shipper">
+        <ObjectPageSubSection>
+          <blocks>
+            <m:ObjectAttribute title="Shipper ID" text="{Shipper/ShipperID}"/>
+            <m:ObjectAttribute title="Company Name" text="{Shipper/CompanyName}"/>
+            <m:ObjectAttribute title="Phone" text="{Shipper/Phone}"/>
+          </blocks>
+        </ObjectPageSubSection>
+      </ObjectPageSection>
+      <ObjectPageSection title="Order Details">
+        <ObjectPageSubSection>
+          <blocks>
+            <m:VBox width="100%">
+              <m:Toolbar>
+                <m:Text id="orderDetailsCount" text="Total Records: {= ${Order_Details}.length }"/>
+                <m:ToolbarSpacer/>
+                <m:Button icon="sap-icon://add" text="Add" type="Transparent" press=".onAddDetail"/>
+                <m:Button icon="sap-icon://edit" text="Edit" type="Transparent" press=".onEditDetail"/>
+                <m:Button icon="sap-icon://delete" text="Delete" type="Transparent" press=".onDeleteDetail"/>
+              </m:Toolbar>
+
+              <m:Table id="ordersDetailsTable" items="{Order_Details}" mode="MultiSelect" inset="false" growing="true" growingThreshold="10" width="100%">
+                <m:columns>
+                  <m:Column>
+                    <m:Text text="Product"/>
+                  </m:Column>
+                  <m:Column>
+                    <m:Text text="Unit Price"/>
+                  </m:Column>
+                  <m:Column>
+                    <m:Text text="Quantity"/>
+                  </m:Column>
+                  <m:Column>
+                    <m:Text text="Discount"/>
+                  </m:Column>
+                </m:columns>
+                <m:items>
+                  <m:ColumnListItem type="Active">
+                    <m:cells>
+                      <m:Link text="{Product/ProductName}" press=".onProductPress"/>
+                      <m:Text text="{UnitPrice}"/>
+                      <m:Text text="{Quantity}"/>
+                      <m:ObjectStatus text="{Discount}" state="{path:'Discount', formatter:'.formatter.discountState'}"/>
+                    </m:cells>
+                  </m:ColumnListItem>
+                </m:items>
+              </m:Table>
+              <m:HBox width="100%" alignItems="Center" justifyContent="End" class="myHBoxStyle">
+                <m:Button text="Confirm" type="Success" icon="sap-icon://accept" press=".onConfirmOrder"/>
+                <m:Button text="Create Good Issue" type="Attention" icon="sap-icon://warning" press=".onCreateGoodIssue"/>
+                <m:Button text="Create Invoice" type="Default" icon="sap-icon://doc-attachment" press=".onCreateInvoice"/>
+                <m:Button text="Cancel" type="Reject" icon="sap-icon://decline" press=".onCancelOrder"/>
+              </m:HBox>
+            </m:VBox>
+          </blocks>
+        </ObjectPageSubSection>
+      </ObjectPageSection>
+    </sections>
+  </ObjectPageLayout>
+</mvc:View> 

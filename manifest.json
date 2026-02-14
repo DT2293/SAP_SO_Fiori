@@ -1,0 +1,145 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "test",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.20.0",
+      "toolsId": "45e3c5e3-b0a2-4b55-b3c7-db7f4a6ae9fb"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/V2/Northwind/Northwind.svc/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "northwindV4": {
+        "uri": "https://services.odata.org/V4/Northwind/Northwind.svc/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.143.2",
+      "libs": {
+        "sap.m": {},
+        "sap.f": {},
+        "sap.ui.comp": {},
+        "sap.ui.core": {},
+        "sap.ui.fl": {},
+        "sap.ui.mdc": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "test.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": { "disableHeadRequestForToken": true, "useBatch": false }
+      },
+      "northwindV4": {
+      "dataSource": "northwindV4",
+      "type": "sap.ui.model.odata.v4.ODataModel",
+      "settings": {
+        "synchronizationMode": "None",
+        "operationMode": "Server",
+        "autoExpandSelect": true  
+      }
+    }
+      
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+
+    "rootView": {
+      "viewName": "test.view.App",
+      "type": "XML",
+      "id": "SaleOrderList",
+      "async": true
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "viewType": "XML",
+        "viewPath": "test.view",
+      
+        "async": true         
+      },
+      "routes": [
+        {
+          "name": "orders",
+          "pattern": "",
+          "target": ["SaleOrderList"]
+        },
+        {
+          "name": "orderObjectPage",
+          "pattern": "Order/{orderId}",
+          "target": ["OrderObjectPage"]
+        }
+      ],
+      "targets": {
+        "SaleOrderList": {
+          "viewName": "SaleOrderList",
+          "viewLevel": 0
+        },
+        "OrderObjectPage": {
+          "viewName": "OrderObjectPage",
+          "viewLevel": 1
+        }
+        
+            
+      }
+      
+    }
+  }
+}

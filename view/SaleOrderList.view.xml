@@ -1,0 +1,165 @@
+<mvc:View controllerName="test.controller.SaleOrderList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar" height="100%"
+      xmlns:core="sap.ui.core">
+
+    <f:DynamicPage headerExpanded="true">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Sales Order List"/>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader>
+                <f:content>
+                    <fb:FilterBar id="filterbar" useToolbar="true" search=".onSearch" filterChange=".onFilterChange">
+                        <fb:filterGroupItems>
+                            <fb:FilterGroupItem name="CustomerID" label="Customer" groupName="Group1" visibleInFilterBar="true">
+                                <fb:control>
+                                    <Input id="customerField" showValueHelp="true" valueHelpRequest=".onCustomerValueHelp"/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem name="EmployeeID" label="Employee" groupName="Group1" visibleInFilterBar="true">
+                                <fb:control>
+                                    <Input id="employeeField" showValueHelp="true" valueHelpRequest=".onEmployeeValueHelp"/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem name="OrderDate" label="Order Date" groupName="Group1" visibleInFilterBar="true">
+                                <fb:control>
+                                    <DateRangeSelection id="orderDateRange" displayFormat="dd/MM/yyyy" valueFormat="yyyy-MM-dd"/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                            <fb:FilterGroupItem name="ShippedDate" label="Shipped Date" groupName="Group1" visibleInFilterBar="true">
+                                <fb:control>
+                                    <DateRangeSelection id="shippedDateRange" displayFormat="dd/MM/yyyy" valueFormat="yyyy-MM-dd"/>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+
+                        </fb:filterGroupItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+
+            <Table id="ordersTable" inset="false" growing="true" growingScrollToLoad="true" growingThreshold="20" items="{
+                     path: '/Orders',
+                     parameters: {
+                       expand: 'Customer,Employee',
+                       select: 'OrderID,OrderDate,RequiredDate,ShippedDate,Freight,ShipName,ShipAddress,ShipCity,ShipRegion,ShipCountry,Customer/CompanyName,Employee/FirstName,Employee/LastName',
+                       top: 20,
+                       skip: 0
+                     }
+                   }">
+
+                <headerToolbar>
+                    <Toolbar>
+                        <Text id="recordCountText" text="Total Records: 0" class="sapUiSmallMarginBottom"/>
+                        <ToolbarSpacer/>
+                        <Button text="Group By" press=".onGroupbywithCondition"/>
+                        <Button text="Export to Excel" press=".onExportExcel"/>
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column>
+                        <Text text="Customer Name"/>
+                    </Column>
+                    <Column>
+                        <Text text="Employee Name"/>
+                    </Column>
+                      <Column>
+                        <header>
+                            <HBox alignItems="Center">
+                                <Text text="Order Date"/>
+                                <Button icon="sap-icon://sort" press="onSortColumn">
+                                    <customData>
+                                        <core:CustomData key="sortKey" value="OrderDate"/>
+                                    </customData>
+                                </Button>
+                            </HBox>
+                        </header>
+                    </Column>
+                      <Column>
+                        <header>
+                            <HBox alignItems="Center">
+                                <Text text="Required Date"/>
+                                <Button icon="sap-icon://sort" press="onSortColumn">
+                                    <customData>
+                                        <core:CustomData key="sortKey" value="RequiredDate"/>
+                                    </customData>
+                                </Button>
+                            </HBox>
+                        </header>
+                    </Column>
+                    <Column>
+                        <header>
+                            <HBox alignItems="Center">
+                                <Text text="Shipped Date"/>
+                                <Button icon="sap-icon://sort" press="onSortColumn">
+                                    <customData>
+                                        <core:CustomData key="sortKey" value="ShippedDate"/>
+                                    </customData>
+                                </Button>
+                            </HBox>
+                        </header>
+                    </Column>
+                      <Column>
+                        <header>
+                            <HBox alignItems="Center">
+                                <Text text="Freight"/>
+                                <Button icon="sap-icon://sort" press="onSortColumn">
+                                    <customData>
+                                        <core:CustomData key="sortKey" value="Freight"/>
+                                    </customData>
+                                </Button>
+                            </HBox>
+                        </header>
+                    </Column>
+                    <Column>
+                        <Text text="Ship Name"/>
+                    </Column>
+                    <Column>
+                        <Text text="Ship Address"/>
+                    </Column>
+                    <Column>
+                        <Text text="Ship City"/>
+                    </Column>
+                    <Column>
+                        <Text text="Ship Region"/>
+                    </Column>
+                    <Column>
+                        <Text text="Ship Country"/>
+                    </Column>
+                    <Column>
+                        <Text text="Delivery Status"/>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Active" press="onItemPress">
+                        <cells>
+                            <Text text="{Customer/CompanyName}"/>
+                            <Text text="{Employee/FirstName} {Employee/LastName}"/>
+                            <Text text="{path:'OrderDate', type:'sap.ui.model.type.Date', formatOptions:{pattern:'dd/MM/yyyy'}}"/>
+                            <Text text="{path:'RequiredDate', type:'sap.ui.model.type.Date', formatOptions:{pattern:'dd/MM/yyyy'}}"/>
+                            <Text text="{path:'ShippedDate', type:'sap.ui.model.type.Date', formatOptions:{pattern:'dd/MM/yyyy'}}"/>
+                            <Text text="{Freight}"/>
+                            <Text text="{ShipName}"/>
+                            <Text text="{ShipAddress}"/>
+                            <Text text="{ShipCity}"/>
+                            <Text text="{ShipRegion}"/>
+                            <Text text="{ShipCountry}"/>
+                            <ObjectStatus icon="{path: 'ShippedDate', formatter: '.formatter.deliveryIcon'}" state="{path: 'ShippedDate', formatter: '.formatter.deliveryState'}" text=""/>
+
+                        </cells>
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>
